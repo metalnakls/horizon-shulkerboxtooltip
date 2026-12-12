@@ -11,11 +11,21 @@ Shows a preview of a container's contents when hovering the container item in an
 - `src/provider.rs` - the PreviewProvider trait with upstream defaults, BlockEntityPreviewProvider (loot-table gating, container component read, row sizes), GenericContainerPreviewProvider (27 slots, priority 0), ShulkerBoxPreviewProvider (dye -> ColorKey mapping), BundlePreviewProvider (theme gating, 64-slot tail placement, selected-slot mapping), EnderChestPreviewProvider (cache-backed), EmptyPreviewProvider, and priority-ordered registry lookup.
 - `src/ender_cache.rs` - EnderChestCache: sparse (slot, stack) entries, has_cached_inventory/has_cached_items, slot-indexed get_items, put_items.
 
-Tests: 11 tests (`cargo test -p horizon-mixin-shulkerboxtooltip` inside the Horizon workspace), all passing.
+## In game
 
-## Host seams (need Horizon native-mod API support; issues filed)
+Hover a nonempty shulker box and hold left Shift for grouped contents.
+Hold left Alt as well for the original 27 slots. Options > Mods lets you
+show the preview automatically or swap these modes. The preview retains
+dye colors, stack components and item decorations. Hidden container
+components and unopened loot tables stay hidden.
 
-1. **Tooltip / preview-window rendering** - upstream impl/gui/* + impl/tooltip/* draws the preview window in the item tooltip, handles compact/full modes, key hint lines and the theme. Horizon has no client item-tooltip render hook; the render half is not ported.
-2. **Preview keybinds** - the preview / full-preview / lock-tooltip keys (Controls category) need client keybind registration.
-3. **Ender chest sync packets** - upstream syncs ender chest contents C2S (EnderChestSyncType Active/Passive) so previews stay fresh on servers; needs Horizon client/server networking. The client-side cache itself is ported.
-4. **Item component maps** - real `minecraft:container` / `minecraft:container_loot` data components come from the host registry; the port models them as opaque blobs. A matching record-level API is required.
+Hold left Control while a preview is visible to keep it on that slot
+when the pointer moves. Bundles keep their vanilla tooltip unless you enable
+the optional preview. The bundle wheel still follows the game's selection
+order. Ender chest previews require a server running this mod. The client
+asks for its own contents while previewing and clears them on disconnect.
+
+Generic providers remain library code. The native settings do not include
+the old custom key editor or separate configuration screen.
+
+See the [system guide](SYSTEM.md) for verification.

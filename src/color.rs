@@ -96,25 +96,7 @@ pub fn register_defaults(registry: &mut ColorRegistry) {
     registry.register(DEFAULT_CATEGORY, GENERIC_CONTAINER_ID, ColorKey::of_rgb(DEFAULT_CATEGORY, GENERIC_CONTAINER_ID, 0xffffff));
     registry.register(DEFAULT_CATEGORY, SHULKER_BOX_ID, ColorKey::of_rgb(DEFAULT_CATEGORY, SHULKER_BOX_ID, 0x976797));
     registry.register(DEFAULT_CATEGORY, BUNDLE_ID, ColorKey::of_rgb(DEFAULT_CATEGORY, BUNDLE_ID, 0x844b2b));
-    let dyed: [(&str, DyeColor); 16] = [
-        ("white", DyeColor::White),
-        ("orange", DyeColor::Orange),
-        ("magenta", DyeColor::Magenta),
-        ("light_blue", DyeColor::LightBlue),
-        ("yellow", DyeColor::Yellow),
-        ("lime", DyeColor::Lime),
-        ("pink", DyeColor::Pink),
-        ("gray", DyeColor::Gray),
-        ("light_gray", DyeColor::LightGray),
-        ("cyan", DyeColor::Cyan),
-        ("purple", DyeColor::Purple),
-        ("blue", DyeColor::Blue),
-        ("brown", DyeColor::Brown),
-        ("green", DyeColor::Green),
-        ("red", DyeColor::Red),
-        ("black", DyeColor::Black),
-    ];
-    for (name, dye) in dyed {
+    for (name, dye) in DYED {
         registry.register(
             DEFAULT_CATEGORY,
             &format!("{name}_shulker_box"),
@@ -127,3 +109,22 @@ pub fn register_defaults(registry: &mut ColorRegistry) {
         );
     }
 }
+
+pub(crate) const DYED: [(&str, DyeColor); 16] = [
+    ("white", DyeColor::White),
+    ("orange", DyeColor::Orange),
+    ("magenta", DyeColor::Magenta),
+    ("light_blue", DyeColor::LightBlue),
+    ("yellow", DyeColor::Yellow),
+    ("lime", DyeColor::Lime),
+    ("pink", DyeColor::Pink),
+    ("gray", DyeColor::Gray),
+    ("light_gray", DyeColor::LightGray),
+    ("cyan", DyeColor::Cyan),
+    ("purple", DyeColor::Purple),
+    ("blue", DyeColor::Blue),
+    ("brown", DyeColor::Brown),
+    ("green", DyeColor::Green),
+    ("red", DyeColor::Red),
+    ("black", DyeColor::Black),
+];

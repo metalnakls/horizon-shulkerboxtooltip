@@ -1,7 +1,7 @@
 id = "shulkerboxtooltip_sparticle"
 name = "shulkerboxtooltip_sparticle"
 version = "1.0.0"
-description = "Shulker Box Tooltip (Horizon Rust port, independent port by sparticle): 1:1 port of MisterPeModder's ShulkerBoxTooltip (MIT, (c) 2019 Yanis Guaye, https://github.com/MisterPeModder/ShulkerBoxTooltip @ 68e7f8e). Shows what a container holds when you hover it: the full logic core, ported 1:1 - the configuration model with upstream defaults (preview, tooltip, server, colors, controls categories), the color registry with the dyed shulker-box/bundle keys, the item key model with the upstream asymmetric hashing rule, the compact-preview merge algorithm (all three ItemStackMergingStrategy variants + CompactPreviewOrder), the preview providers (generic container, shulker box, bundle, ender chest via the client cache) and the ender chest cache.\n\nHonest status: nothing of this is visible in game yet. The client mod API has no tooltip-render hook, no keybind surface and no ender-chest sync packet registration, so no preview shows in game: the tooltip, keybind and packet hooks of the original have nothing to register on. The logic runs its tests; the seams stay recorded in the source README and get wired the day those surfaces land.\n\nWhy the separate id: the archived registry entry shulkerboxtooltip belongs to DeportedToHell and reactivating it needs a recorded owner transfer, so this independent port lists under its own id with its own icon.\n\nThe package ships the full modular source (src/** with the real mod API entry), matching source revision on main.\n\nPinned to Horizon f00125f and horizon-mixins e59da909; exact 1:1 Rust port tested against those revisions.\n\nLicence: MIT. Source: https://github.com/Sparticle62ops/horizon-shulkerboxtooltip\n"
+description = "Shulker Box Tooltip. Hold Shift to preview contents and Shift + Alt for the slot layout."
 authors = ["MisterPeModder", "sparticle"]
 api = "0.2"
 side = "both"
@@ -9,5 +9,16 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "f00125f61f794aaa3d4e950d301f353b35b6ee3d"
+horizon = "334d6d20fe6c1506e7ada5fe46d6fba44fcc915a"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.mixin]]
+id = "lock"
+target = "horizon_client::game::stations::Game<'_>::draw_slot_tooltip"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/lock.rs"
+bindings = [
+    { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+    { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
+]

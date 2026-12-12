@@ -168,7 +168,6 @@ impl MergedItemStack {
 
     /// Upstream `compareTo`: stack count ascending, then larger first slot first.
     pub fn compare(&self, other: &Self) -> core::cmp::Ordering {
-        use core::cmp::Ordering;
         let ret = self.merged.count as i64 - other.merged.count as i64;
         if ret != 0 {
             return ret.cmp(&0);

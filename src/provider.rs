@@ -2,8 +2,8 @@
 //! (MIT, MisterPeModder/ShulkerBoxTooltip @68e7f8e). The tooltip text and the
 //! renderer are host seams (see README); the display/slot/row-size logic is exact.
 
-use crate::color::{ColorKey, DEFAULT_CATEGORY, DEFAULT_ID, ENDER_CHEST_ID, GENERIC_CONTAINER_ID, SHULKER_BOX_ID};
-use crate::config::{BundleTheme, ItemStackMergingStrategy};
+use crate::color::{DEFAULT_ID, ENDER_CHEST_ID, GENERIC_CONTAINER_ID, SHULKER_BOX_ID};
+use crate::config::BundleTheme;
 use crate::item::{DyeColor, Stack, EMPTY};
 
 /// `api/PreviewContext`. Upstream carries stack, owner, config view and
@@ -273,7 +273,7 @@ impl PreviewProvider for BundlePreviewProvider {
         context.stack.container.as_ref().map_or(0, |c| c.len() as i32)
     }
 
-    fn get_selected_slot(&self, context: &PreviewContext) -> i32 {
+    fn get_selected_slot(&self, _context: &PreviewContext) -> i32 {
         // Upstream maps the bundle's selected item index into the tail of the
         // 64-slot inventory; the selected index itself is a host seam.
         -1
