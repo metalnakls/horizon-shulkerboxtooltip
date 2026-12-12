@@ -1,4 +1,5 @@
 id = "shulkerboxtooltip_sparticle"
+namespaces = ["shulkerboxtooltip"]
 name = "shulkerboxtooltip_sparticle"
 version = "1.0.0"
 description = "Shulker Box Tooltip. Hold Shift to preview contents and Shift + Alt for the slot layout."
