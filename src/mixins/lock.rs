@@ -16,8 +16,9 @@ fn lock(
     let position = previous
         .filter(|(screen, _, _)| *screen == game.screen)
         .or_else(|| {
-            game.slot_at(batch, game.cursor.0, game.cursor.1)
-                .map(|slot| (game.screen, slot, game.cursor))
+            let cursor = game.cursor.pixel();
+            game.slot_at(batch, cursor.0, cursor.1)
+                .map(|slot| (game.screen, slot, cursor))
         });
     let Some((_, slot, (x, y))) = position else { return ControlFlow::Continue(()) };
     let Some(stack) = game.slot_view(slot) else { return ControlFlow::Continue(()) };
